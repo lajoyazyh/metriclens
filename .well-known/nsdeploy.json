@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "metriclens",
+      "front_man": "analyst_coordinator",
+      "aliases": [
+        "metriclens",
+        "analyst_coordinator"
+      ],
+      "url": "metriclens"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

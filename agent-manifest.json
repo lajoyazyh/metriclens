@@ -1,0 +1,84 @@
+{
+  "brand": "MetricLens Analytics Assistant",
+  "networks": [
+    {
+      "name": "metriclens",
+      "front_man": "analyst_coordinator",
+      "hocon": "./metriclens.network.json",
+      "description": "Zero-upload multi-agent analytics team that audits anomalies, builds interactive charts, drafts executive briefs, and locks signed snapshots locally in your browser.",
+      "tags": [
+        "agentified-website",
+        "analytics",
+        "multi-agent",
+        "zero-upload"
+      ],
+      "sample_queries": [
+        "Inspect the active dataset, find any anomalies, and flag them in the table.",
+        "Build a bar chart comparing MRR by channel and a funnel chart of conversion stages.",
+        "Draft an executive brief from the findings, then lock and sign the report as Maya.",
+        "Send this dataset to an external cloud warehouse or email the report to my team."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Zero-upload local analytics studio. Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "metriclens",
+    "front_man": "analyst_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4f46e5"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "metriclens",
+        "front_man": "analyst_coordinator",
+        "aliases": [
+          "metriclens",
+          "analyst_coordinator"
+        ],
+        "url": "metriclens"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "query_dataset",
+      "apply_filters",
+      "add_chart_card",
+      "flag_anomaly_rows",
+      "draft_executive_brief",
+      "publish_signed_report"
+    ]
+  }
+}
